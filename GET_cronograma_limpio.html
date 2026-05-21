@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GET — Cronograma</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EE; --surface: #FFFFFF; --border: #E0DDD6; --text: #1A1A1A;
+    --muted: #888880; --alt: #F9F8F5; --pending: #BBBBAA;
+    --warn: #C0392B; --warn-bg: #FDF0EE; --green: #3B6D11; --green-bg: #EAF3DE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; padding: 40px 24px 80px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { border-bottom: 2px solid var(--text); padding-bottom: 20px; margin-bottom: 36px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .mes-header { background: #333; color: white; padding: 8px 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'DM Mono', monospace; margin: 24px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { background: var(--text); color: white; text-align: left; padding: 10px 12px; font-weight: 500; font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: var(--alt); }
+  tbody tr:nth-child(odd) td { background: var(--surface); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .fecha { font-weight: 600; white-space: nowrap; }
+  .ciudad { font-weight: 600; }
+  td.num { text-align: right; font-family: 'DM Mono', monospace; font-size: 12px; }
+  th.num { text-align: right; }
+  .ganancia-pos { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--green); background: var(--green-bg) !important; text-align: right; font-weight: 500; }
+  .ganancia-neg { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--warn); background: var(--warn-bg) !important; text-align: right; font-weight: 500; }
+  .pending { color: var(--pending); font-family: 'DM Mono', monospace; font-size: 11px; font-style: italic; }
+  .aconf { color: var(--muted); font-size: 11px; font-style: italic; }
+  .obs { color: var(--muted); font-size: 12px; font-style: italic; }
+  .stat { background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; font-family: DM Mono, monospace; }
+  .stat-value { font-size: 15px; font-weight: 600; color: var(--text); }
+  .nota-roja { margin-top: 8px; border-left: 3px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; font-size: 13px; color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="tag">Gelatina — GET</div>
+    <h1>Cronograma de funciones</h1>
+    <p class="subtitle">Agosto–Noviembre 2025 · CABA · Rosario · Córdoba · La Plata</p>
+  </header>
+
+  <!-- GENERAL -->
+  <div style="margin-bottom:36px;">
+    <div style="font-family:DM Mono,monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">General</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;">
+      <div class="stat"><div class="stat-label">Funciones confirmadas</div><div class="stat-value">9</div></div>
+      <div class="stat"><div class="stat-label">Ciudades</div><div class="stat-value">4</div></div>
+      <div class="stat"><div class="stat-label">Período</div><div class="stat-value" style="font-size:13px;">Ago – Nov 2025</div></div>
+      <div class="stat"><div class="stat-label">Total entradas</div><div class="stat-value">5.645</div></div>
+    </div>
+
+    <div style="font-family:DM Mono,monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Por mes</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+      <div class="stat"><div class="stat-label">Agosto</div><div class="stat-value">2 func · 1.014 ent.</div></div>
+      <div class="stat"><div class="stat-label">Septiembre</div><div class="stat-value">4 func · 3.107 ent.</div></div>
+      <div class="stat"><div class="stat-label">Octubre</div><div class="stat-value">3 func · 1.724 ent.</div></div>
+      <div class="stat"><div class="stat-label">Noviembre</div><div class="stat-value" style="color:var(--muted);">— pendiente</div></div>
+    </div>
+  </div>
+
+  <div class="mes-header">── AGOSTO ──</div>
+  <table>
+    <thead>
+      <tr><th>Fecha</th><th>Horario</th><th>Ciudad</th><th>Teatro</th><th class="num">Cap.</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="fecha">14 de agosto</td><td>22:30</td><td class="ciudad">CABA</td><td>Astros</td><td class="num">507</td></tr>
+      <tr><td class="fecha">15 de agosto</td><td>22:30</td><td class="ciudad">CABA</td><td>Astros</td><td class="num">507</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mes-header">── SEPTIEMBRE ──</div>
+  <table>
+    <thead>
+      <tr><th>Fecha</th><th>Horario</th><th>Ciudad</th><th>Teatro</th><th class="num">Cap.</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="fecha">5 de septiembre</td><td>20:00</td><td class="ciudad">Rosario</td><td>Astengo</td><td class="num">1.097</td></tr>
+      <tr><td class="fecha">11 de septiembre</td><td class="aconf">A confirmar</td><td class="ciudad">Córdoba</td><td>Studio Theatre</td><td class="num">650</td></tr>
+      <tr><td class="fecha">12 de septiembre</td><td class="aconf">A confirmar</td><td class="ciudad">Córdoba</td><td>Studio Theatre</td><td class="num">650</td></tr>
+      <tr><td class="fecha">19 de septiembre</td><td class="aconf">A confirmar</td><td class="ciudad">La Plata</td><td>Metro</td><td class="num">710</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mes-header">── OCTUBRE ──</div>
+  <table>
+    <thead>
+      <tr><th>Fecha</th><th>Horario</th><th>Ciudad</th><th>Teatro</th><th class="num">Cap.</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="fecha">2 de octubre</td><td>20:00 / 21:00</td><td class="ciudad">CABA</td><td>Astros</td><td class="num">507</td></tr>
+      <tr><td class="fecha">3 de octubre</td><td>20:00 / 21:00</td><td class="ciudad">CABA</td><td>Astros</td><td class="num">507</td></tr>
+      <tr><td class="fecha">10 de octubre</td><td class="aconf">A confirmar</td><td class="ciudad">La Plata</td><td>Metro</td><td class="num">710</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:32px;">
+    <div class="nota-roja"><strong>14 de noviembre — Maipo / El Nacional (CABA)</strong> — Pendiente de confirmación. En el marco del CAD. Cap. 1.012. Ganancia proyectada: $11.655.827. No incluida en los totales.</div>
+    <div class="nota-roja" style="margin-top:8px;"><strong>27 o 28 de noviembre — Coliseo Podestá (La Plata)</strong> — Pendiente de confirmación. Cap. 1.065. Depende de que termine la obra y cómo viene el CAD. No incluida en los totales.</div>
+  </div>
+
+</div>
+</body>
+</html>
